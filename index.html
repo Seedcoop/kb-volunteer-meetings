@@ -381,7 +381,7 @@
       <header class="topbar">
         <div class="meeting-tabs" role="tablist" aria-label="3차 활동의 프로젝트 단계">
           <button class="meeting-tab" type="button" role="tab" id="tab-workshop" data-stage="workshop" aria-selected="true" aria-controls="main">프로젝트 워크샵</button>
-          <button class="meeting-tab" type="button" role="tab" id="tab-meeting1" data-stage="meeting1" aria-selected="false" aria-controls="main" tabindex="-1">1차 온라인 미팅</button>
+          <button class="meeting-tab" type="button" role="tab" id="tab-meeting1" data-stage="meeting1" aria-selected="false" aria-controls="main" tabindex="-1">온라인 미팅</button>
           <button class="meeting-tab" type="button" role="tab" id="tab-meeting2" data-stage="meeting2" aria-selected="false" aria-controls="main" tabindex="-1">CSD 발표 준비</button>
         </div>
         <div class="team-tools">
@@ -1257,7 +1257,7 @@ function planHtml() {
 </head>
 <body><main>
   <img class="export-brand" src="${brand}" alt="KB라이프생명사회공헌재단">
-  <header class="export-header"><p>${esc(project.team)}의 1차 온라인 미팅</p><h1>${esc(name)}</h1><p>${esc(project.tagline)}</p></header>
+  <header class="export-header"><p>${esc(project.team)}의 온라인 미팅</p><h1>${esc(name)}</h1><p>${esc(project.tagline)}</p></header>
   ${activity ? `<section class="export-panel"><h2>첫 활동</h2><dl>${activity}</dl></section>` : ''}
   <section class="export-panel">
     <h2>역할과 일정</h2>
@@ -1365,7 +1365,7 @@ function renderPlanRoleIdeas() {
 }
 
   const RESULT_STEPS=[
-  ['계획 돌아보기','1차에서 하기로 한 일을 다시 살펴봐요.'],
+  ['계획 돌아보기','온라인 미팅에서 하기로 한 일을 다시 살펴봐요.'],
   ['진행 돌아보기','어디까지 해봤는지 정리해요.'],
   ['결과 확인','무엇을 어떻게 확인했는지 기록해요.'],
   ['피드백과 다음 일','같이 이야기하고 이어서 할 일 하나를 정해요.'],
@@ -1672,8 +1672,8 @@ function renderEvidence() {
   return `${header(2)}<div class="cards">
     <section class="panel pad">
       <h2 class="section-title">확인 질문과 방법을 정리해요</h2>
-      ${renderReviewReference('1차에서 기대한 변화', project.change)}
-      ${renderReviewReference('1차에서 정한 확인 방법', meeting1.successSignal)}
+      ${renderReviewReference('온라인 미팅에서 기대한 변화', project.change)}
+      ${renderReviewReference('온라인 미팅에서 정한 확인 방법', meeting1.successSignal)}
       <div class="grid review-fields">
         ${field('meeting2.evidence.checkQuestion', '무엇을 확인할까요?', { area: true, placeholder: '안내지만 보고 모임 시간을 찾을 수 있을까?' })}
         ${field('meeting2.evidence.checkMethod', '어떤 방법으로 확인하나요?', { area: true, placeholder: '안내지를 보내고 모임 시간을 찾아 달라고 부탁해요.' })}
@@ -2060,7 +2060,7 @@ function buildPresentationPrompt(journey) {
     ['문제에 주목한 계기', project.evidence],
   ].map(field));
 
-  addSection('1차 미팅에서 세운 계획', [
+  addSection('온라인 미팅에서 세운 계획', [
     ...[
       ['첫 활동', projectFact('activity')],
       ['계획한 활동 방식', project.method],
@@ -2290,7 +2290,7 @@ const $$=selector=>[...document.querySelectorAll(selector)];
 const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const SESSION_TEAM='kb28-followup-active-team-v1';
 const LEGACY_KEYS=['kb28-project-journey-v1','kb28-vibe-workshop-v1'];
-const STAGE_LABELS={workshop:'프로젝트 워크샵',meeting1:'1차 온라인 미팅',meeting2:'CSD 발표 준비'};
+const STAGE_LABELS={workshop:'프로젝트 워크샵',meeting1:'온라인 미팅',meeting2:'CSD 발표 준비'};
 let state=emptyJourney();
 let progress=normalizeTeamProgress();
 let access=null;
@@ -2589,8 +2589,8 @@ function exportPlanHtml() {
     toast('실행안에 필요한 항목을 먼저 채워 주세요.',true);
     return;
   }
-  download(planHtml(),safeName()+'_1차실행안.html','text/html;charset=utf-8');
-  toast('1차 실행안을 저장했어요.');
+  download(planHtml(),safeName()+'_실행안.html','text/html;charset=utf-8');
+  toast('실행안을 저장했어요.');
 }
 
 async function importBackup(file) {
