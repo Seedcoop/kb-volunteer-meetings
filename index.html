@@ -967,11 +967,11 @@ async function storeSecureDraft(session,snapshot) {
 }
 
   const PLAN_STEPS = [
-  ['기획 다시 보기', '운영을 가정해 첫 활동과 역할, 일정을 정해요.'],
+  ['기획 다시 보기', '이 기획을 운영하려면 어떤 준비와 결정이 필요할까요?'],
   ['첫 활동 정하기', '운영한다면 어디서부터 시작할지 정해요.'],
   ['역할과 일정 정하기', '필요한 역할을 나누고 준비 순서를 정해요.'],
   ['시작 준비하기', '운영 전에 필요한 준비와 미팅에서 받은 의견을 정리해요.'],
-  ['실행안 확인하기', '함께 만든 가상 실행안을 확인해요.'],
+  ['실행안 확인하기', '정리한 실행안과 일정을 함께 확인해요.'],
 ];
 
 function planProjectPath(key) {
@@ -1004,15 +1004,15 @@ function renderPlanProject() {
 function renderPlanActivity() {
   return `<section class="panel pad">
     <h2 class="section-title">작게 시작하는 첫 활동</h2>
-    <p class="section-desc">운영한다면 한 번에 할 수 있는 크기부터 생각해요.</p>
+    <p class="section-desc">작게 시작할 수 있도록 참여 인원과 활동 시간을 정해요.</p>
     <div class="grid">
       ${field(planProjectPath('activity'), '첫 활동으로 무엇을 해볼까요?', { area: true, full: true, required: true, placeholder: '예: 동네 모임 세 곳의 정보를 큰 글씨 안내지 한 장으로 정리하기' })}
       ${field('meeting1.preparation.place', '장소 후보', { optional: true, max: 200, placeholder: '예: 주민센터 프로그램실' })}
       ${field('meeting1.preparation.materials', '준비할 물건이나 자료', { area: true, optional: true, placeholder: '예: 모임 안내문, 출력한 안내지 초안' })}
-      ${field('project.method', '운영한다면 어떻게 참여를 안내할까요?', { area: true, optional: true, placeholder: '예: 안내지 초안을 함께 읽어 볼 수 있는지 먼저 동의를 구하는 방법' })}
-      ${field('meeting1.goal', '첫 활동에서 어디까지 해볼까요?', { area: true, optional: true, placeholder: '예: 안내지 초안을 만들고 두 분과 읽어 보는 범위로 계획해요.' })}
+      ${field('project.method', '참여를 어떻게 안내할까요?', { area: true, optional: true, placeholder: '예: 안내지 초안을 함께 읽어 볼 수 있는지 먼저 동의를 구하는 방법' })}
+      ${field('meeting1.goal', '첫 활동에서 어디까지 해볼까요?', { area: true, optional: true, placeholder: '예: 두 분과 안내지 초안을 20분 동안 함께 살펴보기' })}
       ${field('project.change', '이 활동으로 어떤 작은 변화가 생기면 좋겠나요?', { area: true, required: true, placeholder: '예: 어르신이 모임 시간을 스스로 찾아요.' })}
-      ${field('meeting1.successSignal', '운영한다면 그 변화를 어떻게 알아볼까요?', { area: true, optional: true, placeholder: '예: 안내지를 보고 시간을 스스로 찾을 수 있는지 관찰하는 방법' })}
+      ${field('meeting1.successSignal', '그 변화를 어떻게 알아볼까요?', { area: true, optional: true, placeholder: '예: 안내지를 보고 시간을 스스로 찾을 수 있는지 관찰하는 방법' })}
     </div>
   </section>`;
 }
@@ -1028,9 +1028,9 @@ function renderPlanAction(index) {
     <div class="record-head"><strong>할 일 ${index + 1}</strong>${remove}</div>
     <div class="grid">
       ${field(`${prefix}.action`, '어떤 일이 필요할까요?', { area: true, full: true, required, placeholder: '예: 모임 시간과 신청 방법을 확인할 자료 정리' })}
-      ${field(`${prefix}.owner`, '누가 맡는다고 가정할까요?', { required, max: 120, placeholder: '예: 자료 조사 담당' })}
-      ${field(`${prefix}.due`, '언제까지 한다고 가정할까요?', { type: 'date', required })}
-      ${field(`${prefix}.proof`, '운영한다면 어떤 기록을 남길까요?', { area: true, full: true, optional: true, placeholder: '예: 모임 시간과 신청 방법을 정리한 조사표' })}
+      ${field(`${prefix}.owner`, '누가 맡으면 좋을까요?', { required, max: 120, placeholder: '예: 자료 조사 담당' })}
+      ${field(`${prefix}.due`, '마감일은 언제가 좋을까요?', { type: 'date', required })}
+      ${field(`${prefix}.proof`, '어떤 기록을 남길까요?', { area: true, full: true, optional: true, placeholder: '예: 모임 시간과 신청 방법을 정리한 조사표' })}
     </div>
   </article>`;
 }
@@ -1040,7 +1040,7 @@ function renderPlanActions() {
   const cards = Array.from({ length: count }, (_, index) => renderPlanAction(index)).join('');
   const add = count < 3 ? '<button class="btn add-row" type="button" id="add-plan-action">+ 할 일 추가</button>' : '';
   return `<section class="panel pad">
-    <h2 class="section-title">가상 역할과 일정</h2>
+    <h2 class="section-title">역할과 일정</h2>
     <p class="section-desc">가장 먼저 필요한 일부터 적어요.</p>
     ${renderPlanRoleIdeas()}
     <div class="cards">${cards}</div>
@@ -1052,11 +1052,11 @@ function renderPlanPreparation() {
   return `<div class="cards">
     <section class="panel pad">
       <h2 class="section-title">운영 전에 확인할 것</h2>
-      <p class="section-desc">기관 문의와 참여 안내, 장소 사용에 필요한 준비를 정리해요.</p>
+      <p class="section-desc">운영 전에 확인할 일과 준비가 어려울 때의 대안을 적어요.</p>
       <div class="grid">
         ${field('meeting1.remainingQuestion', '아직 모르는 점', { area: true, optional: true, placeholder: '예: 어르신이 모임 정보를 어디서 찾는지 아직 몰라요.' })}
         ${field('meeting1.preparation.contact', '누구에게 무엇을 확인해야 할까요?', { area: true, optional: true, placeholder: '예: 주민센터 담당자에게 확인할 안내지 비치 조건' })}
-        ${field('meeting1.preparation.risk', '미리 확인할 약속이나 준비', { area: true, full: true, optional: true, placeholder: '예: 장소 사용 허가, 안전을 함께 살필 어른, 사진 사용 동의' })}
+        ${field('meeting1.preparation.risk', '미리 확인할 약속이나 준비', { area: true, full: true, optional: true, placeholder: '예: 장소 사용 조건을 확인하고, 온라인 안내를 대안으로 준비하기' })}
       </div>
     </section>
     <section class="panel pad">
@@ -1090,7 +1090,7 @@ function renderPlanCalendar(actions) {
     if (!days.has(item.due)) days.set(item.due, []);
     days.get(item.due).push(item.action);
   }
-  if (!daysByMonth.size) return '<p class="plan-calendar-empty">가상의 마감일을 정하면 캘린더에 표시돼요.</p>';
+  if (!daysByMonth.size) return '<p class="plan-calendar-empty">마감일을 적으면 캘린더에 표시돼요.</p>';
 
   const weekdayNames = ['일', '월', '화', '수', '목', '금', '토'];
   const weekdays = weekdayNames.map(name => `<th scope="col">${name}</th>`).join('');
@@ -1135,7 +1135,7 @@ function renderPlanReview() {
     return `<li class="record plan-task">
       <span class="plan-task-date">${due}</span>
       <div class="plan-task-copy"><strong class="plan-copy">${esc(item.action)}</strong>
-      ${item.owner ? `<p class="plan-copy">가상 담당 ${esc(item.owner)}</p>` : ''}
+      ${item.owner ? `<p class="plan-copy">담당 ${esc(item.owner)}</p>` : ''}
       ${item.proof ? `<p class="plan-copy">남길 기록 ${esc(item.proof)}</p>` : ''}</div>
     </li>`;
   }).join('');
@@ -1150,6 +1150,7 @@ function renderPlanReview() {
         ${planSummaryBlock('줄이고 싶은 어려움', get(planProjectPath('problem')).trim())}
         ${planSummaryBlock('계획한 첫 활동', get(planProjectPath('activity')).trim())}
         ${planSummaryBlock('기대하는 변화', project.change.trim())}
+        ${project.method.trim() ? planSummaryBlock('참여 안내 방법', project.method.trim()) : ''}
       </div>
     </section>
     <section class="panel pad" aria-labelledby="plan-schedule-title">
@@ -1197,6 +1198,7 @@ function planHtml() {
     ['기대하는 변화', project.change],
     ['변화를 알아보는 방법', meeting1.successSignal],
     ['첫 활동 목표', meeting1.goal],
+    ['참여 안내 방법', project.method],
     ['장소 후보', meeting1.preparation.place],
     ['준비할 자료', meeting1.preparation.materials],
   ]);
@@ -1211,7 +1213,7 @@ function planHtml() {
     (taskDate(left) || '\uffff').localeCompare(taskDate(right) || '\uffff'));
   const tasks = orderedActions.map(item => {
     const date = taskDate(item);
-    const details = summaryRows([['가상 담당', item.owner], ['운영한다면 남길 기록', item.proof]]);
+    const details = summaryRows([['담당', item.owner], ['남길 기록', item.proof]]);
     return `<li class="task-item">
       ${date ? `<time datetime="${esc(date)}">${esc(date)}까지</time>` : '<span class="date-missing">날짜 미정</span>'}
       <strong>${esc(item.action)}</strong>
@@ -1268,7 +1270,7 @@ function planHtml() {
   <header class="export-header"><p>${esc(project.team)}의 온라인 미팅</p><h1>${esc(name)} 가상 실행안</h1><p>${esc(project.tagline)}</p><p>첫 활동과 역할, 일정은 프로젝트 운영을 가정해 정한 계획입니다.</p></header>
   ${activity ? `<section class="export-panel"><h2>첫 활동 계획</h2><dl>${activity}</dl></section>` : ''}
   <section class="export-panel">
-    <h2>가상 역할과 일정</h2>
+    <h2>역할과 일정</h2>
     ${calendar}
     ${tasks ? `<ul class="task-list">${tasks}</ul>` : '<p>아직 정해진 할 일이 없어요.</p>'}
   </section>
@@ -1279,11 +1281,11 @@ function planHtml() {
 
 const commonPlanRoles = [
   ['자료 조사', '살펴볼 공개 자료와 더 알아볼 질문을 정리해요.'],
-  ['일정 관리와 연락', '가능한 날짜를 가정하고, 기관에 확인할 시간과 장소를 정리해요.'],
+  ['일정 관리와 연락', '날짜와 장소 후보를 살펴보고, 기관에 확인할 내용을 정리해요.'],
   ['봉사활동 진행', '준비물과 진행 순서, 참여를 도울 방법을 정해요.'],
   ['자료 만들기', '필요한 안내지나 활동 자료의 내용과 읽기 쉬운 구성을 생각해요.'],
-  ['기록과 점검', '운영한다면 어떤 기록을 남기고 무엇을 확인할지 정해요.'],
-  ['소식 알리기', '운영한다면 누구에게 어떤 방법으로 안내할지 계획해요.'],
+  ['기록과 점검', '어떤 기록을 남기고 무엇을 확인할지 정해요.'],
+  ['소식 알리기', '누구에게 어떤 방법으로 안내할지 계획해요.'],
 ];
 
 const planRoleIdeasByProject = [
@@ -1361,7 +1363,7 @@ function renderPlanRoleIdeas() {
 
   return `<details class="plan-role-ideas">
     <summary>역할 예시 보기</summary>
-    <p>운영에 필요한 일을 골라 넣고 가상의 담당 역할을 적어요.</p>
+    <p>팀에 필요한 일을 고르고 누가 맡으면 좋을지 정해요.</p>
     ${featured.length ? `<div class="plan-role-featured">${groups(featured)}</div>` : ''}
     ${featured.length ? '<h3 class="subhead">프로젝트에 두루 필요한 역할</h3>' : ''}
     ${list(commonPlanRoles)}
@@ -1374,9 +1376,9 @@ function renderPlanRoleIdeas() {
 
   const CSD_STEPS=[
   ['준비 상황 정리','기존 기록을 보고 확인한 사실과 남은 질문을 정리해요.'],
-  ['발표할 계획 다듬기','가상 실행안의 첫 활동과 기대하는 변화를 구체화해요.'],
+  ['발표할 계획 다듬기','첫 활동과 기대하는 변화를 구체화해요.'],
   ['최종 무드보드 만들기','발표에 사용할 기존 이미지와 자료를 모아요.'],
-  ['발표자료','가상 실행안을 발표할 프롬프트를 만들어요.'],
+  ['발표자료','팀의 실행안을 소개할 발표 프롬프트를 만들어요.'],
 ];
 const WORKSHOP_STEPS = [
   ['프로젝트 소개', '팀과 프로젝트를 한 문장으로 소개해요.'],
@@ -1587,7 +1589,7 @@ function renderCsdPlanReview() {
   ].filter(([, value]) => value.trim());
   const actions = meeting1.actions.filter(action => action.action.trim()).map(action => `<li>
     <strong class="plan-copy">${esc(action.action)}</strong>
-    ${action.owner ? `<span class="plan-copy">가상 담당 ${esc(action.owner)}</span>` : ''}
+    ${action.owner ? `<span class="plan-copy">담당 ${esc(action.owner)}</span>` : ''}
     ${action.due ? `<span> ${esc(action.due)}까지</span>` : ''}
   </li>`).join('');
 
@@ -1603,7 +1605,7 @@ function renderCsdPlanReview() {
       <p class="section-desc">기대하는 변화와 확인 방법은 온라인 미팅 계획에도 저장돼요.</p>
       <div class="grid review-fields">
         ${field('project.change', '어떤 변화를 기대하나요?', { area: true, optional: true, placeholder: '어르신이 안내지를 보고 모임 시간을 스스로 찾아요.' })}
-        ${field('meeting1.successSignal', '나중에 그 변화를 어떻게 확인할까요?', { area: true, optional: true, placeholder: '운영한다면 안내지만 보고 원하는 모임 시간을 찾을 수 있는지 살펴봐요.' })}
+        ${field('meeting1.successSignal', '나중에 그 변화를 어떻게 확인할까요?', { area: true, optional: true, placeholder: '예: 안내지만 보고 원하는 모임 시간을 찾을 수 있는지 살펴봐요.' })}
         ${field('meeting2.csdPlan.adjustment', '계획에서 다듬고 싶은 점', { area: true, optional: true, placeholder: '모임 세 곳을 한꺼번에 소개하기 전에 한 곳부터 안내지를 만들어 봐요.' })}
         ${field('meeting2.csdPlan.discussionQuestion', '발표에서 의견을 듣고 싶은 질문', { area: true, optional: true, placeholder: '처음 보는 사람이 신청 방법을 쉽게 찾으려면 어디에 표시하면 좋을까요?' })}
       </div>
@@ -1914,7 +1916,7 @@ function buildPresentationPrompt(journey) {
     ['준비 중 확인한 사실', csdPlan?.checkedFacts || meeting1.confirmedFact],
   ].map(field));
 
-  addSection('온라인 미팅에서 세운 가상 실행안', [
+  addSection('온라인 미팅에서 세운 실행안', [
     ['계획한 첫 활동', projectFact('activity')],
     ['계획한 활동 방식', project.method],
     ['우리 방식의 강점', project.strength],
@@ -1943,11 +1945,11 @@ function buildPresentationPrompt(journey) {
     if (!memberNumbers.has(value)) memberNumbers.set(value, memberNumbers.size + 1);
     return `팀원 ${memberNumbers.get(value)}`;
   };
-  addSection('가상 역할과 일정', actions.map(item => [
+  addSection('역할과 일정', actions.map(item => [
     field(['할 일', item.action]),
-    text(item.owner) && `  가상 담당 ${presentationRole(item.owner)}`,
-    text(item.due) && `  가상 마감일 ${text(item.due)}`,
-    text(item.proof) && `  운영한다면 남길 기록 ${text(item.proof)}`,
+    text(item.owner) && `  담당 ${presentationRole(item.owner)}`,
+    text(item.due) && `  마감일 ${text(item.due)}`,
+    text(item.proof) && `  남길 기록 ${text(item.proof)}`,
   ].filter(Boolean).join('\n')));
 
   addSection('기대하는 변화와 확인 계획', [
@@ -1982,8 +1984,8 @@ function buildPresentationPrompt(journey) {
 ③ 우리가 계획한 첫 활동
 운영한다면 어떤 활동부터 시작할지 순서대로 설명해 주세요. 활동 방식, 목표, 필요한 준비가 기록되어 있다면 핵심만 보여 주세요. 미팅에서 의견을 듣고 바꾼 점과 발표 전에 보완할 점을 구분해 주세요.
 
-④ 가상 역할과 일정
-계획한 할 일, 가상 담당 역할과 마감일을 표나 순서도로 보여 주세요. 운영한다면 남길 기록도 해당 일과 연결해 주세요. 담당은 역할 이름이나 팀원 번호를 사용해 주세요.
+④ 역할과 일정
+어떤 일을 누구와 언제까지 준비할지 표나 순서도로 보여 주세요. 남길 기록도 해당 일과 연결해 주세요. 담당은 역할 이름이나 팀원 번호로 표시해 주세요.
 
 ⑤ 기대하는 변화와 확인 계획
 함께할 사람에게 어떤 변화가 생기길 바라는지, 운영한다면 그 변화를 어떻게 살펴볼지 보여 주세요. 예를 들어 어떤 행동을 살피거나 무엇을 물어볼지 팀이 정한 방법을 담아 주세요. 아직 모르는 점은 ‘운영 전 확인할 질문’으로 남겨 주세요.
